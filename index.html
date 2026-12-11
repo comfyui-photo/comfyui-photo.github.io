@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ComfyUI Download | Node-Based Diffusion Model GUI for AI Image Generation</title>
+
+<meta name="description" content="Download ComfyUI, the open source node-based GUI for Stable Diffusion, Flux, and video models. Desktop, portable, or manual install. Supports NVIDIA, AMD, Intel, and Apple Silicon.">
+
+<meta name="keywords" content="ComfyUI, ComfyUI Download, ComfyUI AI, Node-Based GUI, Stable Diffusion GUI, Flux ComfyUI, Diffusion Model GUI, Comfy Desktop, ComfyUI Windows">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="ComfyUI AI">
+<meta name="theme-color" content="#0a0a14">
+<meta name="google-site-verification" content="X6CEKOWnezZ3pGUCFxZOVlL3Tksyxm17T8btWMQK3fQ" />
+
+<link rel="canonical" href="https://comfyui-photo.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ComfyUI Download">
+<meta property="og:description" content="Open source node-based GUI for diffusion models. Desktop, portable, and manual install.">
+<meta property="og:url" content="https://comfyui-photo.github.io/">
+<meta property="og:image" content="https://comfyui-photo.github.io/preview.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ComfyUI Download">
+<meta name="twitter:description" content="Node-based AI image and video generation interface.">
+<meta name="twitter:image" content="https://comfyui-photo.github.io/preview.jpg">
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"ComfyUI",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"Windows, macOS, Linux",
+  "description":"ComfyUI is an open source node-based graphical interface for creating AI image and video generation workflows with diffusion models.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "url":"https://comfyui-photo.github.io/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#0a0a14;
+  color:#ffffff;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#06b6d435,transparent 70%);
+  top:-250px;
+  left:-250px;
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#3b82f635,transparent 70%);
+  bottom:-250px;
+  right:-250px;
+  z-index:-1;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(10,10,20,.8);
+  border-bottom:1px solid rgba(6,182,212,.15);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}
+
+.logo{
+  font-size:1.8rem;
+  font-weight:900;
+  background:linear-gradient(to right,#22d3ee,#60a5fa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#a5f3fc;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#ffffff;
+}
+
+.download-btn{
+  background:linear-gradient(135deg,#0891b2,#2563eb);
+  padding:14px 24px;
+  border-radius:14px;
+  color:#fff !important;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(8,145,178,.35);
+}
+
+.hero{
+  min-height:95vh;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:100px 0;
+}
+
+.hero h1{
+  font-size:4.8rem;
+  line-height:1.05;
+  margin-bottom:25px;
+  font-weight:900;
+}
+
+.gradient{
+  background:linear-gradient(to right,#22d3ee,#60a5fa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  max-width:950px;
+  margin:auto;
+  color:#cbd5e1;
+  font-size:1.15rem;
+}
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:18px 32px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s;
+}
+
+.primary{
+  background:linear-gradient(135deg,#0891b2,#2563eb);
+  color:#fff;
+  box-shadow:0 20px 40px rgba(8,145,178,.35);
+}
+
+.secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.stats{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(6,182,212,.15);
+  border-radius:24px;
+  padding:35px;
+  backdrop-filter:blur(12px);
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:#06b6d4;
+}
+
+.stat-card h3{
+  font-size:2rem;
+  margin-bottom:10px;
+  background:linear-gradient(to right,#22d3ee,#60a5fa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.stat-card p{
+  color:#94a3b8;
+  font-size:0.9rem;
+}
+
+section{
+  padding:100px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:2.8rem;
+  margin-bottom:20px;
+  font-weight:900;
+}
+
+.section-sub{
+  text-align:center;
+  color:#cbd5e1;
+  max-width:900px;
+  margin:auto auto 60px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+
+.feature{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(6,182,212,.15);
+  border-radius:24px;
+  padding:35px;
+  transition:.3s;
+}
+
+.feature:hover{
+  transform:translateY(-5px);
+  border-color:#60a5fa;
+}
+
+.feature h3{
+  margin-bottom:18px;
+  font-size:1.35rem;
+  color:#67e8f9;
+}
+
+.feature p{
+  color:#cbd5e1;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+}
+
+.step{
+  position:relative;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(6,182,212,.15);
+  border-radius:24px;
+  padding:35px;
+}
+
+.step span{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:3rem;
+  font-weight:900;
+  color:rgba(6,182,212,.15);
+}
+
+.step h3{
+  margin-bottom:12px;
+  font-size:1.1rem;
+  color:#67e8f9;
+}
+
+.step p{
+  color:#cbd5e1;
+  font-size:0.95rem;
+}
+
+.faq{
+  max-width:900px;
+  margin:auto;
+}
+
+.faq-item{
+  margin-bottom:18px;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(6,182,212,.15);
+}
+
+.faq-question{
+  padding:24px;
+  cursor:pointer;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#67e8f9;
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s;
+  padding:0 24px;
+  color:#cbd5e1;
+}
+
+.faq-item.active .faq-answer{
+  max-height:300px;
+  padding:0 24px 24px;
+}
+
+footer{
+  padding:50px 0;
+  border-top:1px solid rgba(6,182,212,.15);
+  text-align:center;
+  color:#64748b;
+}
+
+.sticky-download{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:999;
+}
+
+.sticky-download a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  padding:18px 28px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#0891b2,#2563eb);
+  display:inline-block;
+  box-shadow:0 15px 40px rgba(8,145,178,.35);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .section-title{
+    font-size:2rem;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">
+ComfyUI
+</div>
+
+<div class="nav-links">
+
+<a href="#features">Features</a>
+<a href="#install">Install</a>
+<a href="#faq">FAQ</a>
+
+<a href="https://a777.lt/6qvWkT" class="download-btn">
+Download
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+Download <span class="gradient">ComfyUI</span><br>
+For AI Generation
+</h1>
+
+<p>
+ComfyUI is an open source node-based graphical interface for creating AI image and video generation workflows. Instead of writing code, you connect different components visually to build custom pipelines. It supports a vast range of models including Stable Diffusion 1.5, SDXL, SD3.5, Flux.1 and Flux.2, Qwen Image, HiDream, Wan 2.1 and 2.2 for video, and many more. ComfyUI is licensed under GPL-3.0, has over 148,000 stars on GitHub, and is designed as the most optimized inference engine for diffusion models on local consumer hardware. It runs on Windows, Linux, and macOS, with support for NVIDIA, AMD, Intel, and Apple Silicon GPUs. You can install it as a desktop app, a portable build, or manually via Python.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://a777.lt/6qvWkT" class="btn primary">
+Download ComfyUI
+</a>
+
+<a href="#features" class="btn secondary">
+Explore Features
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>148K+</h3>
+<p>GitHub Stars</p>
+</div>
+
+<div class="stat-card">
+<h3>GPL-3.0</h3>
+<p>Open Source License</p>
+</div>
+
+<div class="stat-card">
+<h3>200+</h3>
+<p>Supported Models</p>
+</div>
+
+<div class="stat-card">
+<h3>Cross-Platform</h3>
+<p>Windows, macOS, Linux</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<div class="container">
+
+<h2 class="section-title">
+ComfyUI Features
+</h2>
+
+<p class="section-sub">
+ComfyUI is built around a graph-based workflow system. Every generation pipeline is a set of nodes connected by links, giving you full control over every step of the process.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Node-Based Workflows</h3>
+
+<p>
+Each node performs one job: loading a model, encoding a prompt, sampling, saving an image. You connect nodes by dragging links between outputs and inputs. The canvas supports infinite scrolling and zoom, and you can save workflows as JSON files to reuse or share [citation:2][citation:7].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Broad Model Support</h3>
+
+<p>
+ComfyUI natively supports the latest open-source models: Stable Diffusion 1.5, SDXL, SD3.5, Flux.1, Flux.2, Qwen Image, Z-Image, Hunyuan Image 2.1, HiDream, Lumina Image 2.0, Chroma, Krea 2, and many more. Video models include Wan 2.1/2.2, LTX-Video 2 and 2.3, HunyuanVideo 1.5, and CogVideoX. Audio and 3D models are also supported [citation:13].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Efficient Local Execution</h3>
+
+<p>
+ComfyUI uses asynchronous queueing, partial graph re-execution, smart VRAM and RAM management, model offloading, and support for quantized models. It can run even the biggest open-source models on as low as 4 GB VRAM + 8 GB RAM using asynchronous weight streaming technology [citation:8][citation:13].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Multiple Installation Options</h3>
+
+<p>
+Comfy Desktop is a single app that installs and configures everything for you on Windows, macOS, and Linux. ComfyUI Portable is a standalone Windows build with embedded Python that you extract and run. Manual install gives you full control over Python and Torch versions [citation:1][citation:6][citation:11].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>GPU Support</h3>
+
+<p>
+ComfyUI supports NVIDIA (CUDA), AMD (ROCm on Windows and Linux), Intel Arc (XPU), Apple Silicon (MPS), and Huawei Ascend NPU. The portable build provides separate packages for NVIDIA, AMD, and Intel GPUs, so you download the one that matches your hardware [citation:1][citation:11].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Active Development</h3>
+
+<p>
+The project is actively maintained by Comfy Org. The repository moved from comfyanonymous to the Comfy-Org organization to support continued growth. Recent updates added support for Stable Audio 3.0, MoGe, HiDream-O1, LTXV enhancements, and new partner nodes for OpenRouter, Krea2, and Beeble [citation:4][citation:5].
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+What Is ComfyUI?
+</h2>
+
+<p class="section-sub">
+ComfyUI is not a Roblox executor, a game cheat, or a visual tool. It is a node-based GUI for diffusion models. It runs locally on your machine and gives you full control over the generation pipeline.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Developed by Comfy Org</h3>
+
+<p>
+ComfyUI is developed by Comfy Org and licensed under GPL-3.0. The repository is at github.com/Comfy-Org/ComfyUI. The project started as a personal project by comfyanonymous and has grown into a cornerstone of the generative AI ecosystem, with over 148,000 stars and 17,672 forks [citation:5][citation:10].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>System Requirements</h3>
+
+<p>
+Comfy Desktop requires Windows 10 or newer (x64 or ARM64), macOS 13 (Ventura) or newer on Apple Silicon, or Ubuntu 22.04 or newer. Each build needs at least 4.85 GB of free disk space. A dedicated NVIDIA or AMD GPU is recommended but not required [citation:6].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Free and Open Source</h3>
+
+<p>
+ComfyUI is free to download and use. There is no paid tier for the core application. The project is open source, and the community contributes custom nodes, workflows, and model integrations. Comfy Cloud is an optional hosted service for users who do not want to run it locally [citation:6].
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="install">
+
+<div class="container">
+
+<h2 class="section-title">
+How To Install ComfyUI
+</h2>
+
+<p class="section-sub">
+Installation depends on your platform and preference. The desktop app is the easiest path for most users. Portable is good for Windows users who want a standalone build. Manual install gives you full control.
+</p>
+
+<div class="steps">
+
+<div class="step">
+
+<span>1</span>
+
+<h3>Download Comfy Desktop (Recommended)</h3>
+
+<p>
+Visit comfy.org/download and download the installer for your operating system. The desktop app installs and configures everything, including ComfyUI itself and the necessary dependencies. On first launch, it opens a settings screen where you can choose between a local build or Comfy Cloud [citation:6].
+</p>
+
+</div>
+
+<div class="step">
+
+<span>2</span>
+
+<h3>Or Download Portable (Windows)</h3>
+
+<p>
+If you prefer a standalone build, download the ComfyUI Portable package from the official documentation. Choose the version that matches your GPU: NVIDIA (CUDA 13.0 or 12.6), AMD (ROCm), or Intel. Extract with 7-ZIP and double-click <code>run_nvidia_gpu.bat</code> (or the AMD/Intel equivalent) to start [citation:11].
+</p>
+
+</div>
+
+<div class="step">
+
+<span>3</span>
+
+<h3>Or Install Manually</h3>
+
+<p>
+For full control, create a virtual environment with Miniconda, clone the repository from <code>github.com/Comfy-Org/ComfyUI.git</code>, install PyTorch for your GPU, then run <code>pip install -r requirements.txt</code> inside the ComfyUI folder. Start with <code>python main.py</code> [citation:1].
+</p>
+
+</div>
+
+<div class="step">
+
+<span>4</span>
+
+<h3>Open the Interface</h3>
+
+<p>
+ComfyUI runs at <code>http://127.0.0.1:8188</code>. The desktop app opens it automatically. For portable or manual installs, open your browser and navigate to that address. The canvas will be empty or show a default workflow. Add nodes from the menu, or load a workflow template from the browser [citation:2][citation:11].
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Why Users Choose ComfyUI
+</h2>
+
+<p class="section-sub">
+ComfyUI has become the standard interface for advanced diffusion model work because it offers control, performance, and model support that simpler GUIs cannot match.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Full Control</h3>
+
+<p>
+Node-based workflows give you granular control over every step: which model loads, how prompts are encoded, which sampler runs, and how many steps. You can build complex pipelines for image editing, video generation, upscaling, and 3D output that would be impossible in a simple text-box interface [citation:2].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Performance</h3>
+<p>
+ComfyUI is designed as the most optimized inference engine for diffusion models on local hardware. It uses asynchronous weight streaming to run large models on modest VRAM, and supports quantized models for further efficiency. Recent updates added multi-threaded model loading for faster startup [citation:4][citation:8].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Model Ecosystem</h3>
+
+<p>
+The ComfyUI ecosystem includes a massive library of custom nodes, workflow templates, and model integrations. The official workflow library provides ready-to-run templates for maintained models, and partner nodes connect to closed-source services like OpenRouter, Krea, and Beeble [citation:4][citation:13].
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Common ComfyUI Considerations
+</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Learning Curve</h3>
+
+<p>
+ComfyUI is not a simple text-to-image app. Building a workflow requires understanding what each node does and how to connect them. The official tutorial walks through a basic Stable Diffusion 1.5 workflow node by node, but new users should expect to spend time learning the interface [citation:2].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Model Files Not Included</h3>
+
+<p>
+ComfyUI does not come with models pre-installed. You need to download model files separately and place them in the correct folders (for example, <code>models/checkpoints</code> for Stable Diffusion checkpoints). The portable and desktop versions include a model manager or instructions for this [citation:2][citation:11].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>GPU Driver Requirements</h3>
+
+<p>
+NVIDIA users need PyTorch with CUDA 13.0 or higher on 20-series and newer GPUs. AMD users on Windows need ROCm 10.0 and Windows 11. Intel Arc users need the XPU backend, not CUDA. Apple Silicon users should install the latest PyTorch nightly. Outdated drivers or wrong PyTorch versions are the most common cause of startup failures [citation:1][citation:8].
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Is ComfyUI Safe?
+</h2>
+
+<p class="section-sub">
+ComfyUI is open source, GPL-3.0 licensed, and developed by a known organization. Its code is publicly inspectable, and it runs locally on your machine.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Open Source and Auditable</h3>
+
+<p>
+The source code is available on GitHub at Comfy-Org/ComfyUI under GPL-3.0. Anyone can inspect what the application does, how it handles your data, and what dependencies it installs. This transparency is a core part of the project's design [citation:10][citation:13].
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Local Execution</h3>
+
+<p>
+ComfyUI runs on your machine. Your prompts, images, and models stay local unless you explicitly connect to a cloud service or partner node. This is different from cloud-only generation tools.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Official Source Only</h3>
+
+<p>
+Download ComfyUI from comfy.org or the official GitHub repository (Comfy-Org/ComfyUI). Third-party mirrors or modified installers may contain unwanted software. The official download page and GitHub releases are the safest sources [citation:6][citation:13].
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<h2 class="section-title">
+Frequently Asked Questions
+</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+
+<div class="faq-question">
+Is ComfyUI free?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. ComfyUI is open source and free to download and use. There is no paid tier for the core application. Comfy Cloud is an optional hosted service for users who do not want to run it locally.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+What models does ComfyUI support?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+ComfyUI supports a vast range of models: Stable Diffusion 1.5, SDXL, SD3.5, Flux.1, Flux.2, Qwen Image, Z-Image, Hunyuan Image 2.1, HiDream, Lumina Image 2.0, Chroma, Krea 2, and many more for image generation. Video models include Wan 2.1/2.2, LTX-Video 2 and 2.3, HunyuanVideo 1.5, and CogVideoX. Audio and 3D models are also supported.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+What are the system requirements?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Comfy Desktop requires Windows 10+, macOS 13+ on Apple Silicon, or Ubuntu 22.04+. Each build needs at least 4.85 GB of free disk space. A dedicated NVIDIA or AMD GPU is recommended. ComfyUI can run large models on as low as 4 GB VRAM + 8 GB RAM using asynchronous weight streaming.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Does ComfyUI come with models installed?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+No. ComfyUI does not include models. You need to download model files separately and place them in the correct folders. The desktop and portable versions provide instructions or a model manager for this.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Disclaimer
+</h2>
+
+<div class="feature" style="max-width:1000px;margin:auto;">
+
+<p>
+ComfyUI is an open source project developed by Comfy Org. This website is an informational resource and is not the official ComfyUI website. For official downloads, documentation, and source code, visit comfy.org.
+</p>
+
+<br>
+
+<p>
+ComfyUI is a tool for generating and manipulating images, video, and other media using diffusion models. Users are responsible for how they use the generated content and for complying with the licenses of the models they download.
+</p>
+
+<br>
+
+<p>
+The information provided on this website is for informational purposes only. Features, system requirements, and model support may change without notice. Always verify current details on the official ComfyUI website.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>
+© 2026 ComfyUI AI Guide. Independent resource. Not affiliated with Comfy Org.
+</p>
+
+</div>
+
+</footer>
+
+<div class="sticky-download">
+
+<a href="https://a777.lt/6qvWkT">
+Download ComfyUI
+</a>
+
+</div>
+
+<script>
+
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+
+item.addEventListener('click', () => {
+
+item.classList.toggle('active');
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
